@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Özel Eğitim Final: Ders Notları</title>
+    <style>
+        :root {
+            --primary: #2c3e50;    /* Ana Renk */
+            --secondary: #34495e;
+            --accent: #c0392b;     /* Vurgu */
+            --light-bg: #fdfdfd;
+            --white: #ffffff;
+            --note-bg: #fff8e1;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text);
+            line-height: 1.7;
+            padding-bottom: 80px;
+        }
+
+        /* HEADER & MENU */
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 20px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .bar {
+            width: 30px;
+            height: 3px;
+            background-color: var(--white);
+            transition: 0.3s;
+            border-radius: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+        }
+
+        /* CONTENT STYLES */
+        main {
+            margin-top: 90px;
+            padding: 20px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .category-title {
+            background: var(--primary);
+            color: var(--white);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 60px;
+            margin-bottom: 30px;
+            font-size: 1.8rem;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            border-left: 6px solid var(--secondary);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .card h4 {
+            color: var(--primary);
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.15rem;
+            font-weight: 700;
+        }
+
+        .card ul { margin-left: 20px; margin-bottom: 15px; }
+        .card li { margin-bottom: 6px; }
+
+        .highlight-box {
+            background-color: var(--note-bg);
+            border: 2px dashed #f39c12;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+        }
+
+        .term {
+            font-weight: bold;
+            color: var(--primary);
+            background: #e8f4f8;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+
+        .process-step {
+            display: block;
+            margin-bottom: 8px;
+            padding-left: 15px;
+            border-left: 3px solid var(--accent);
+            color: #555;
+        }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                right: -100%;
+                width: 80%;
+                height: 100vh;
+                background-color: var(--primary);
+                flex-direction: column;
+                padding-top: 50px;
+                transition: 0.4s ease-in-out;
+            }
+            .nav-links.active { right: 0; }
+            .nav-links li { width: 100%; text-align: center; margin: 15px 0; }
+            .nav-links li a { font-size: 1.2rem; display: block; padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">Final Notları</a>
+            
+            <div class="hamburger" id="hamburger">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#aydin-hoca">Hocanın Soruları</a></li>
+                <li><a href="#bep">BEP & Süreç</a></li>
+                <li><a href="#kaynastirma">Kaynaştırma</a></li>
+                <li><a href="#yetersizlikler">Tüm Yetersizlikler</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <section id="aydin-hoca">
+            <h2 class="category-title">Aydın Hocanın Sorduğu Sorular</h2>
+            
+            <div class="card">
+                <h3>Temel Kavramlar</h3>
+                <ul>
+                    <li><span class="term">Dopamin:</span> Sinirler arası iletişimi sağlayan nörotransmitter (iletici) maddedir. Aynı zamanda hormondur.</li>
+                    <li><span class="term">Pearworking (Akran Öğrenmesi):</span> Yetersizliği olan birey ile yetersizliği olmayan bireyin eşleşmesi (çift olması) durumudur. Akranlar birbirine rol model olur.</li>
+                    <li><span class="term">Ortak Dikkat:</span> İki kişinin aynı nesneye veya olaya, birbirlerinin farkında olarak aynı anda odaklanmasıdır. Sosyal etkileşim için temeldir.</li>
+                    <li><span class="term">Sembolik Oyun:</span> Çocuğun bir nesneyi, onu temsil eden başka bir nesneymiş gibi kullanmasıdır (Örn: Muzu telefon gibi yapmak).</li>
+                    <li><span class="term">Dikkat Nedir?</span> Bireyin bir görev ya da ilgi duyduğu bir uyarıcıyı seçebilmesi, onu diğer uyaranların etkisinden ayıklaması ve sürdürebilmesidir.</li>
+                    <li><span class="term">Hiperaktivite:</span> Toplumsal normlara göre beklenenden aşırı huzursuz olma ve aşırı hareketlilik durumudur. Davranış genellikle amaçsız, keyfi ve değişkendir.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Görme İle İlgili Sorular</h3>
+                <h4>İnsan Nasıl Görür?</h4>
+                <p>Nesnelerden yansıyan ışık göz bebeğimizden girer -> Mercekte kırılır -> Sarı nokta bölgesine düşer -> Burada elektriksel iletiye çevrilir -> Beynin görme kısmına işlenir ve analiz edilir. (Not: Göz bebeği ışığı toplamak için büyür).</p>
+                
+                <h4>Görme Yetersizliği Nedir?</h4>
+                <p>Herhangi bir nedenden ötürü görme yetisini tamamen ya da kısmen kaybetmesinden ötürü günlük hayatında sorumluluk ya da becerileri yerine getirmekte zorlanan ve üçüncü kişi yardımı ile işini yapabilen bireylerdir.</p>
+            </div>
+
+            <div class="card">
+                <h3>Diğer Önemli Tanımlar</h3>
+                <h4>Dil Bozukluğu Olan Bireylerin Özellikleri</h4>
+                <ul>
+                    <li>Anlama ve dili kullanmada zorluk yaşarlar.</li>
+                    <li>Kelime dağarcıkları yaşıtlarına göre azdır.</li>
+                    <li>Geç konuşmaya başlarlar.</li>
+                    <li>Deyim ve atasözlerini anlamakta zorlanırlar.</li>
+                    <li>Karmaşık (kompleks) cümleler kuramazlar.</li>
+                </ul>
+                
+                <h4>Özel Öğrenme Güçlüğü Türleri</h4>
+                <ul>
+                    <li><strong>Disleksi:</strong> Okuma bozukluğu.</li>
+                    <li><strong>Disgrafi:</strong> Yazılı anlatım bozukluğu.</li>
+                    <li><strong>Diskalkuli:</strong> Matematik bozukluğu.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="bep">
+            <h2 class="category-title">BEP ve Süreç</h2>
+
+            <div class="card">
+                <h3>BEP Tanımı</h3>
+                <p>Özel eğitime muhtaç olan bireylerin ilgilerine, ilgi alanlarına, performans düzeylerine, öğrenme profillerine göre, <strong>kişiye özel</strong> hazırlanmış eğitim programlarıdır.</p>
+            </div>
+
+            <div class="card highlight-box">
+                <h3>Amaçlar (Metaforlu Anlatım)</h3>
+                <p><strong>Uzun Dönem (Yıllık) Amaç:</strong> BEP kapsamında çocuğa vermek istediğim nihai hedeftir.</p>
+                <p><em>Örnek Metafor:</em> "Adadan kurtulmak" uzun dönem amaçtır.</p>
+                <p><em>Örnek Akademik:</em> "12 ayı öğretmek".</p>
+                <hr style="margin: 10px 0; border: 0; border-top: 1px dashed #d35400;">
+                <p><strong>Kısa Dönem Amaç:</strong> Uzun dönem amacına ulaşmak için gidilen küçük basamaklardır. Asıl amaca ulaşana kadar yapılanlardır.</p>
+                <p><em>Örnek Metafor:</em> "Sal yapmak", "Yiyecek bulmak".</p>
+                <p><em>Örnek Süreç:</em></p>
+                <ul>
+                    <li>İlk 4 ayı söylemek,</li>
+                    <li>İlk 8 ayı söylemek,</li>
+                    <li>Sonra tam 12 ayı söylemek.</li>
+                </ul>
+                <p>Bu şekilde kısa dönemli amaçlara bölünerek nihai amaca ulaşılır.</p>
+            </div>
+        </section>
+
+        <section id="kaynastirma">
+            <h2 class="category-title">Kaynaştırma Eğitimi</h2>
+
+            <div class="card">
+                <h3>Kaynaştırma Türleri</h3>
+                <ul>
+                    <li><strong>Kısmi Kaynaştırma:</strong> Bazı dersleri özel ders gibi alır (özel eğitim sınıfında), bazılarını da sınıfta normal gelişim gösteren arkadaşları ile görür.</li>
+                    <li><strong>Tam Zamanlı Kaynaştırma:</strong> Tüm dersleri normal gelişim gösteren arkadaşları ile aynı sınıfta görür.</li>
+                    <li><strong>Tersine Kaynaştırma:</strong> Normal gelişim gösteren bireyler, normal gelişim göstermeyen bireylerin sınıfına (örn: otizm sınıfına) entegre edilir. Her zaman değil, bazen etkinliklerde yapılır. Amaç akran etkileşimidir.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Kaynaştırmanın Amaçları</h3>
+                <ul>
+                    <li>Çocuklara akademik becerileri kazandırmak.</li>
+                    <li><strong>En önemlisi:</strong> Sosyal becerilerini geliştirmek.</li>
+                    <li>Sosyal uyum becerilerine entegre olmasını sağlamak.</li>
+                </ul>
+            </div>
+
+            <div class="card highlight-box">
+                <h3>Öğretmen ve Akran İlişkileri</h3>
+                <h4>Kaynaştırma Öğretmeninde Olması Gerekenler:</h4>
+                <p>Öğretmen, sadece ders anlatan değil, sınıfın sosyal iklimini yöneten kişi olmalıdır.</p>
+                
+                <h4>Akran Zorbalığını Engellemek İçin:</h4>
+                <p>Özel eğitim metodlarına göre; öğretmen aktif rol oynamalıdır. Sınıftaki diğer öğrencilere farklılıklar anlatılmalı, empati kurmaları sağlanmalıdır.</p>
+
+                <h4>Kıskançlık ve Kaba Kuvvete Karşı:</h4>
+                <p>Özel yetenekli veya yetersizliği olan öğrencilere karşı oluşabilecek kıskançlığı önlemek için <strong>"Akran kabulünü artırıcı etkinlikler"</strong> yapılmalıdır. İşbirliğine dayalı oyunlar oynatılmalı, "Pearworking" yöntemi kullanılmalıdır.</p>
+            </div>
+        </section>
+
+        <section id="yetersizlikler">
+            <h2 class="category-title">Yetersizlik Türleri ve Özellikleri</h2>
+
+            <div class="card">
+                <h3>1. İşitme Yetersizliği</h3>
+                <div style="background:#f0f7fa; padding:15px; border-radius:5px; margin-bottom:15px; border-left:4px solid #3498db;">
+                    <h4>👂 Nasıl İşitiriz? (Süreç)</h4>
+                    <span class="process-step">1. Ses kaynağından gelen dalgalar <strong>kulak kepçesine</strong> çarparak kulak yoluna girer.</span>
+                    <span class="process-step">2. <strong>Kulak zarını</strong> titreştirir.</span>
+                    <span class="process-step">3. Kulak zarı bu titreşimi <strong>çekiç, örs ve üzengi</strong> kemiklerine aktarır.</span>
+                    <span class="process-step">4. Buradan <strong>salyangoza</strong> aktarılır.</span>
+                    <span class="process-step">5. Salyangozda ses dalgaları <strong>elektriksel iletiye</strong> dönüştürülür.</span>
+                    <span class="process-step">6. Sinir ağları ile bu iletiler <strong>beynin işitme bölgesine</strong> gider, işlenir ve işitme gerçekleşir.</span>
+                    <p style="margin-top:10px; font-size:0.9rem; color:#d35400;"><strong>Ek Bilgi:</strong> Denge, beyincik ve kulaktaki kristaller ile sağlanır.</p>
+                </div>
+
+                <p><strong>Tanım:</strong> İşitme duyarlılığının kısmen veya tamamen kaybından dolayı konuşmayı edinmede, dili kullanma ve iletişimde güçlük yaşama durumudur.</p>
+                
+                <h4>İşitme Kaybı Dereceleri:</h4>
+                <ul>
+                    <li><strong>26-40 dB (Hafif):</strong> Fısıltıları duyamaz, sessiz harfleri kaçırır.</li>
+                    <li><strong>41-55 dB (Orta):</strong> Normal konuşmanın %90'ını kaçırır.</li>
+                    <li><strong>71-90 dB (İleri):</strong> Yüksek sesle konuşulsa bile duyamaz.</li>
+                    <li><strong>91+ dB (Çok İleri):</strong> Sadece titreşimleri hisseder.</li>
+                </ul>
+                <h4>Nedenleri:</h4>
+                <ul>
+                    <li><strong>Doğum Öncesi:</strong> Annenin kızamıkçık geçirmesi, kan uyuşmazlığı, akraba evliliği.</li>
+                    <li><strong>Doğum Anı:</strong> Oksijensiz kalma, kordon dolanması, travma.</li>
+                    <li><strong>Doğum Sonrası:</strong> Menenjit, yüksek sesli gürültü, orta kulak iltihabı.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>2. Görme Yetersizliği</h3>
+                <p><strong>Tanım:</strong> Görme gücünün kısmen ya da tamamen kaybıdır. Eğitsel tanımda; materyalleri (kabartma alfabe, büyük punto) kullanarak öğrenen kişidir.</p>
+                <h4>Belirtiler (Sınıfta Dikkat!):</h4>
+                <ul>
+                    <li>Gözlerini sürekli ovuşturma, kırpıştırma.</li>
+                    <li>Nesneleri göze çok yaklaştırma.</li>
+                    <li>Tahtayı görmek için sürekli öne eğilme.</li>
+                    <li>Sakarlık, nesnelere çarpma.</li>
+                    <li>Işığa karşı aşırı hassasiyet.</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>3. Özel Öğrenme Güçlüğü (ÖÖG)</h3>
+                <p><strong>Tanım:</strong> Zekası normal/normal üstü olmasına rağmen okuma, yazma veya matematikte yaşıtlarından geri kalmasıdır. <strong>Zeka geriliği değildir.</strong></p>
+                <h4>Türleri:</h4>
+                <ul>
+                    <li><strong>Disleksi (Okuma):</strong> Harfleri karıştırma (b-d), hece atlama, uydurarak okuma.</li>
+                    <li><strong>Disgrafi (Yazma):</strong> Çirkin yazı, satır çizgisini tutturamama, ters yazma.</li>
+                    <li><strong>Diskalkuli (Matematik):</strong> İşlem yapamama, sayıları tanıyamama.</li>
+                </ul>
+                <p class="highlight-box">Türkiye'de tanı oranı %3 civarıdır. Tıbbi tanıyı doktor, eğitsel tanıyı RAM koyar.</p>
+            </div>
+
+            <div class="card">
+                <h3>4. DEHB (Dikkat Eksikliği ve Hiperaktivite)</h3>
+                <p>Nörodavranışsal bir bozukluktur. 3 temel belirtisi vardır:</p>
+                <ol>
+                    <li><strong>Dikkat Eksikliği:</strong> Odaklanamama, eşya kaybetme, ödevi bitirememe.</li>
+                    <li><strong>Dürtüsellik (Impulsivite):</strong> Düşünmeden hareket etme, sıra bekleyememe.</li>
+                    <li><strong>Hiperaktivite:</strong> Yerinde duramama, sürekli konuşma.</li>
+                </ol>
+                <h4>Hareketlilik vs Hiperaktivite Farkı:</h4>
+                <p>Hareketli çocuk amaçlı koşar (oyun için). Hiperaktif çocuk amaçsız ve keyfi hareket eder (oturması gereken yerde anlamsızca kalkar).</p>
+                
+                <div class="highlight-box">
+                    <strong>Sınav Sorusu: Kaynaştırma Öğrencisi İçin Ne Yapılmalı?</strong>
+                    <ul>
+                        <li>Yardımcı yapmak (Amaç edinmesi için).</li>
+                        <li>Pekiştireçlerde bulunmak (Ödül).</li>
+                        <li>Uygun konumda oturtmak (Ön sıra, dikkat dağıtıcıdan uzak).</li>
+                        <li>Ders başı tekrar yapmak.</li>
+                        <li>Enerjisini atması için fiziksel görevler vermek.</li>
+                        <li>Sorular basit ve net olmalı.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>5. Dil ve Konuşma Bozukluğu</h3>
+                <p>Tanılama kriterleri <strong>DSM-V</strong>'e göre yapılır.</p>
+                <h4>Farklar (Önemli):</h4>
+                <ul>
+                    <li><strong>Dil Bozukluğu:</strong> "Anlama" ve kuralları "kullanma" sorunudur. Kelime dağarcığı azdır, cümle kuramaz. (Bilişsel süreç).</li>
+                    <li><strong>Konuşma Bozukluğu:</strong> "Anlama" sorunu yoktur. Sesin üretimi (motor beceri) ile ilgili sorundur. (Kekemelik, pelteklik).</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>6. Fiziksel Yetersizlik</h3>
+                <p>Kas-iskelet ve sinir sistemindeki bozukluktan dolayı günlük yaşam aktivitelerini yerine getirmede güçlük yaşamadır.</p>
+                <h4>Kavramlar ve Nedenler:</h4>
+                <ul>
+                    <li><strong>Serebral Palsi (CP):</strong> Beyin felci. Denge ve koordinasyon sorunu.</li>
+                    <li><strong>Spina Bifida:</strong> Omurilik açıklığı.</li>
+                    <li><strong>Ampute Etmek:</strong> İşlevini yitiren uzvun vücuttan ayrılması.</li>
+                    <li><strong>Nedenler:</strong> Genetik, doğum anormallikleri.</li>
+                </ul>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        // MENU SCRIPTS
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('nav-links');
+        const links = document.querySelectorAll('.nav-links li a');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const bars = document.querySelectorAll('.bar');
+            if(navLinks.classList.contains('active')){
+                bars[0].style.transform = "rotate(-45deg) translate(-5px, 6px)";
+                bars[1].style.opacity = "0";
+                bars[2].style.transform = "rotate(45deg) translate(-5px, -6px)";
+            } else {
+                bars[0].style.transform = "none";
+                bars[1].style.opacity = "1";
+                bars[2].style.transform = "none";
+            }
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                const bars = document.querySelectorAll('.bar');
+                bars[0].style.transform = "none";
+                bars[1].style.opacity = "1";
+                bars[2].style.transform = "none";
+            });
+        });
+    </script>
+</body>
+</html>
